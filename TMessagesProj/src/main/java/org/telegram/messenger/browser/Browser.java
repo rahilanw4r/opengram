@@ -56,11 +56,16 @@ import org.telegram.ui.LaunchActivity;
 import java.lang.ref.WeakReference;
 import java.net.IDN;
 import java.net.URLEncoder;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import uz.unnarsx.cherrygram.core.configs.CherrygramChatsConfig;
+import uz.unnarsx.cherrygram.core.configs.CherrygramPrivacyConfig;
 
 public class Browser {
 
@@ -297,9 +302,56 @@ public class Browser {
         openUrl(context, uri, allowCustom, tryTelegraph, false, inCaseLoading, null, false, true, false);
     }
 
+    private static final Set<String> TRACKING_QUERY_PARAMS = new HashSet<>(Arrays.asList(
+            "fbclid", "gclid", "dclid", "msclkid", "yclid", "ttclid",
+            "igshid", "igsh", "si", "mc_cid", "mc_eid", "ref_src",
+            "ref_url", "spm", "zanpid", "vero_id", "vero_conv"
+    ));
+
+    public static Uri stripTrackingParameters(Uri uri) {
+        if (uri == null || uri.isOpaque()) {
+            return uri;
+        }
+        try {
+            String scheme = uri.getScheme();
+            if (scheme == null) {
+                return uri;
+            }
+            String lowerScheme = scheme.toLowerCase(Locale.ROOT);
+            if (!"http".equals(lowerScheme) && !"https".equals(lowerScheme)) {
+                return uri;
+            }
+            Set<String> names = uri.getQueryParameterNames();
+            if (names == null || names.isEmpty()) {
+                return uri;
+            }
+            boolean changed = false;
+            Uri.Builder builder = uri.buildUpon().clearQuery();
+            for (String name : names) {
+                if (name == null) {
+                    continue;
+                }
+                String lower = name.toLowerCase(Locale.ROOT);
+                if (lower.startsWith("utm_") || TRACKING_QUERY_PARAMS.contains(lower)) {
+                    changed = true;
+                    continue;
+                }
+                for (String value : uri.getQueryParameters(name)) {
+                    builder.appendQueryParameter(name, value);
+                }
+            }
+            return changed ? builder.build() : uri;
+        } catch (Throwable ignore) {
+            return uri;
+        }
+    }
+
     public static void openUrl(final Context context, Uri uri, boolean _allowCustom, boolean tryTelegraph, boolean forceNotInternalForApps, Progress inCaseLoading, String browser, boolean allowIntent, boolean allowInAppBrowser, boolean forceRequest) {
         if (context == null || uri == null) {
             return;
+        }
+        if (CherrygramPrivacyConfig.INSTANCE.getStripTrackingParams()) {
+            uri = stripTrackingParameters(uri);
         }
         final int currentAccount = UserConfig.selectedAccount;
         boolean[] forceBrowser = new boolean[]{false};

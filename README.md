@@ -34,7 +34,8 @@ Feature availability can vary by build flavor and configuration.
 
 Opengram is tuned out of the box to address the most common Telegram & fork annoyances while keeping every optional toggle available in Settings:
 
-- **Zero silent telemetry:** Firebase Analytics respects the opt-in preference (`googleAnalytics`, **OFF** by default) instead of forcing collection on startup.
+- **Zero silent telemetry:** Firebase Analytics respects the opt-in preference (`googleAnalytics`, **OFF** by default) and is visibly exposed under **Privacy & Security → Optional Analytics**.
+- **Clean Tracking Links (ON by default):** Automatically strips `utm_*`, `fbclid`, `gclid`, `igsh`, `igshid`, `si`, and similar tracking query parameters before opening `http`/`https` links.
 - **No wrong-app update prompts:** Upstream Cherrygram auto-OTA is **OFF** by default. Updates come transparently from GitHub Releases built via GitHub Actions.
 - **No clutter or forced bottom dock:** Stories, the permanent bottom tab dock ("Liquid Glass" style), Marketplace drawer button, Business profile promos, and Premium status badges are **OFF** by default to maximize chat space and reduce visual noise.
 - **Performance & battery friendly:** Glare effects and iOS-style input chrome are **OFF** by default for smoother scrolling and lower GPU/battery usage on mid-range devices.

@@ -76,7 +76,7 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
                         readmeRow,
                         0,
                         CGResourcesHelper.getAppName() + " " + CGResourcesHelper.getCherryVersion() + " | " + "Telegram " + BuildVars.BUILD_VERSION_STRING,
-                        getString(R.string.CGP_About_Desc)
+                        "Maintained by Rahil Anwar · Open-source & privacy-first"
                 )
         );
         items.add(
@@ -94,7 +94,7 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
                         debugPrefsRow,
                         IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom,
                         R.drawable.settings_tube_filled_solar,
-                        "Debug // W.I.P",
+                        "Diagnostics & Advanced",
                         getString(R.string.CGP_Experimental_Desc),
                         true
                 )
