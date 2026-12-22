@@ -53,6 +53,7 @@ public class PrivacyPreferencesEntry extends BaseCGPreferencesEntry {
 
     private final int googleAnalyticsRow = 10;
     private final int deleteAccountRow = 11;
+    private final int stripTrackingParamsRow = 12;
 
     private final int stealthReadRow = 20;
     private final int hideTypingRow = 21;
@@ -81,6 +82,15 @@ public class PrivacyPreferencesEntry extends BaseCGPreferencesEntry {
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        items.add(UItem.asHeader("Links & Telemetry"));
+        items.add(SettingsHelper.asSwitchCG(stripTrackingParamsRow, "Clean Tracking Links", "Strip utm_*, fbclid, gclid, igsh and other tracking params before opening links")
+                .setChecked(CherrygramPrivacyConfig.INSTANCE.getStripTrackingParams())
+        );
+        items.add(SettingsHelper.asSwitchCG(googleAnalyticsRow, "Optional Analytics", "Off by default. Zero telemetry is sent unless you explicitly turn this on.")
+                .setChecked(CherrygramPrivacyConfig.INSTANCE.getGoogleAnalytics())
+        );
+        items.add(UItem.asShadow(null));
+
         items.add(UItem.asHeader("Ghost Mode & Stealth"));
         items.add(SettingsHelper.asSwitchCG(stealthReadRow, "Stealth Reading", "Read messages without sending read receipts")
                 .setChecked(CherrygramPrivacyConfig.INSTANCE.getStealthReadMessages())
@@ -101,7 +111,7 @@ public class PrivacyPreferencesEntry extends BaseCGPreferencesEntry {
 
         items.add(UItem.asHeader(getString(R.string.FilterChats)));
         if (CherrygramCoreConfig.isStandalonePremiumBuild() || CherrygramCoreConfig.isDevBuild()) {
-            items.add(SettingsHelper.asSwitchCG(hideArchivedStoriesRow, "Скрыть архивированные истории", "Скрывает раздел архивированных историй в профиле")
+            items.add(SettingsHelper.asSwitchCG(hideArchivedStoriesRow, "Hide Archived Stories", "Hides the archived stories section in profiles")
                     .setChecked(CherrygramPrivacyConfig.INSTANCE.getHideArchivedStories())
             );
         }
@@ -257,6 +267,9 @@ public class PrivacyPreferencesEntry extends BaseCGPreferencesEntry {
             SettingsHelper.updateCheckState(view, CherrygramPrivacyConfig.INSTANCE.getGoogleAnalytics());
 
             FirebaseAnalyticsHelper.INSTANCE.onPrivacyConfigChanged(CherrygramPrivacyConfig.INSTANCE.getGoogleAnalytics());
+        } else if (item.id == stripTrackingParamsRow) {
+            CherrygramPrivacyConfig.INSTANCE.setStripTrackingParams(!CherrygramPrivacyConfig.INSTANCE.getStripTrackingParams());
+            SettingsHelper.updateCheckState(view, CherrygramPrivacyConfig.INSTANCE.getStripTrackingParams());
         } else if (item.id == deleteAccountRow) {
             if (getChatsPasswordHelper().checkBiometricAvailable()) {
                 CGBiometricPrompt.prompt(getParentActivity(), () -> DeleteAccountDialog.showDeleteAccountDialog(this));
