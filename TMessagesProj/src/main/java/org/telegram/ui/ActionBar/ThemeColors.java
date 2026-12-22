@@ -27,8 +27,8 @@ public class ThemeColors {
         defaultColors[key_alwaysWhite] = Color.WHITE;
         defaultColors[key_alwaysGray] = 0xff999999;
         defaultColors[key_alwaysGrayDarkTheme] = 0xff656660;
-        defaultColors[key_cgGradient1] = 0xffA33156;
-        defaultColors[key_cgGradient2] = 0xffE54C7F;
+        defaultColors[key_cgGradient1] = 0xff0E5AC7;
+        defaultColors[key_cgGradient2] = 0xff228BE6;
         /** Cherrygram finish */
 
         defaultColors[key_wallpaperFileOffset] = 0;
