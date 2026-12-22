@@ -55,8 +55,8 @@ jobs:
       - name: Checkout Build Dependencies
         run: |
           set -euxo pipefail
-          # media3 must be checked out from the Telegram-compatible fork/branch.
-          rm -rf TMessagesProj_Modules/media && git clone --depth 1 --branch telegram-v1.10.1-ffmpeg https://github.com/Arseny271/media.git TMessagesProj_Modules/media
+          # media3 must be pinned to the last AGP 8-compatible commit (before 6f52386 "Build with AGP 9").
+          rm -rf TMessagesProj_Modules/media && git init TMessagesProj_Modules/media && git -C TMessagesProj_Modules/media remote add origin https://github.com/Arseny271/media.git && git -C TMessagesProj_Modules/media fetch --depth 1 origin 09b6c97c0d691c50cd4541e1573995d4066d6f5c && git -C TMessagesProj_Modules/media checkout --detach FETCH_HEAD
           # Pin tgcalls to official Android branch (dev/android) matching Telegram Android
           rm -rf TMessagesProj/jni/tgcalls && git clone --depth 1 --branch dev/android https://github.com/TelegramMessenger/tgcalls.git TMessagesProj/jni/tgcalls
           test -f TMessagesProj/jni/tgcalls/tgcalls/AudioDeviceHelper.cpp
