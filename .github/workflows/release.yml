@@ -95,6 +95,31 @@ jobs:
             -storepass Your_Password -keypass Your_Password \
             -dname "CN=Opengram, OU=Opengram, O=Opengram, L=City, S=State, C=US"
 
+      - name: Configure Telegram API Credentials
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+        run: |
+          if [ -n "$TG_API_ID" ] && [ -n "$TG_API_HASH" ]; then
+            python3 - <<'EOF'
+          import os, re
+          path = "TMessagesProj/src/main/java/uz/unnarsx/cherrygram/Extra.kt"
+          api_id = os.environ["TG_API_ID"].strip()
+          api_hash = os.environ["TG_API_HASH"].strip()
+          if not api_id.isdigit():
+              raise SystemExit("TG_API_ID must be numeric")
+          text = open(path, "r", encoding="utf-8").read()
+          text, n1 = re.subn(r'fun getAppID\(\): Int = \d+', f'fun getAppID(): Int = {api_id}', text)
+          text, n2 = re.subn(r'fun getAppHash\(\): String = "[^"]*"', f'fun getAppHash(): String = "{api_hash}"', text)
+          if n1 != 1 or n2 != 1:
+              raise SystemExit(f"Failed to patch Extra.kt (n1={n1}, n2={n2})")
+          open(path, "w", encoding="utf-8").write(text)
+          print("Injected Telegram API credentials into Extra.kt")
+          EOF
+          else
+            echo "::warning::TG_API_ID / TG_API_HASH secrets are not set! Login will fail with API_ID_PUBLISHED_FLOOD."
+          fi
+
       - name: Grant Execute Permission to Gradle Wrapper
         run: chmod +x gradlew
 
