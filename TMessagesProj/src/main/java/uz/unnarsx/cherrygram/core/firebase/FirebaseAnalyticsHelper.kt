@@ -35,7 +35,7 @@ object FirebaseAnalyticsHelper {
             }
             setDefaultEventParameters(bundle)
 
-            setAnalyticsCollectionEnabled(/*CherrygramPrivacyConfig.googleAnalytics*/ true)
+            setAnalyticsCollectionEnabled(CherrygramPrivacyConfig.googleAnalytics)
         }
     }
 

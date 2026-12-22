@@ -28,7 +28,7 @@ object CherrygramAppearanceConfig {
     /** Header start */
     var centerTitle by sharedPreferences.boolean("AP_CenterTitle", true)
     var hideSearchFiled by sharedPreferences.boolean("AP_HideSearchField", true)
-    var drawSnowInActionBar by sharedPreferences.boolean("AP_DrawSnowInActionBar", false && SharedConfig.getDevicePerformanceClass() >= SharedConfig.PERFORMANCE_CLASS_AVERAGE)
+    var drawSnowInActionBar by sharedPreferences.boolean("AP_DrawSnowInActionBar", false)
     /** Header finish */
 
     /** Appearance start */
@@ -51,7 +51,7 @@ object CherrygramAppearanceConfig {
     const val GLARE_EFFECTS_DISABLE = 0
     const val GLARE_EFFECTS_DEFAULT = 1
     const val GLARE_EFFECTS_STROKE = 2
-    var glareEffectsType by sharedPreferences.int("AP_GlareEffect", GLARE_EFFECTS_DEFAULT)
+    var glareEffectsType by sharedPreferences.int("AP_GlareEffect", GLARE_EFFECTS_DISABLE)
     /** Appearance finish */
 
     /** Folders start */
@@ -70,7 +70,7 @@ object CherrygramAppearanceConfig {
     /** Folders finish */
 
     /** Main tabs start */
-    var showMainTabs by sharedPreferences.boolean("AP_ShowMainTabs", true)
+    var showMainTabs by sharedPreferences.boolean("AP_ShowMainTabs", false)
     var openSettingsBySwipe by sharedPreferences.boolean("AP_OpenSettingsBySwipe", false)
     var mainTabsOrder by sharedPreferences.string("AP_MainTabsPosition_New", "SETTINGS,CHATS,!PROFILE,!CONTACTS,!CALLS,SEARCH")
     var showSearchInTabs by sharedPreferences.boolean("AP_ShowSearchInTabs_New", true)
@@ -80,7 +80,7 @@ object CherrygramAppearanceConfig {
 
     /** Messages and profiles start */
     var showSeconds by sharedPreferences.boolean("CP_ShowSeconds", false)
-    var disablePremiumStatuses by sharedPreferences.boolean("CP_DisablePremiumStatuses", SharedConfig.getDevicePerformanceClass() == SharedConfig.PERFORMANCE_CLASS_LOW)
+    var disablePremiumStatuses by sharedPreferences.boolean("CP_DisablePremiumStatuses", true)
     var replyBackground by sharedPreferences.boolean("CP_ReplyBackground", SharedConfig.getDevicePerformanceClass() >= SharedConfig.PERFORMANCE_CLASS_AVERAGE)
     var replyCustomColors by sharedPreferences.boolean("CP_ReplyCustomColors", SharedConfig.getDevicePerformanceClass() >= SharedConfig.PERFORMANCE_CLASS_AVERAGE)
     var replyBackgroundEmoji by sharedPreferences.boolean("CP_ReplyBackgroundEmoji", SharedConfig.getDevicePerformanceClass() >= SharedConfig.PERFORMANCE_CLASS_AVERAGE)
@@ -93,14 +93,14 @@ object CherrygramAppearanceConfig {
     var showIDDC by sharedPreferences.boolean("AP_ShowID_DC_new", false)
 
     var profileBirthDatePreview by sharedPreferences.boolean("CP_ProfileBirthDatePreview", true)
-    var profileBusinessPreview by sharedPreferences.boolean("CP_ProfileBusinessPreview", true)
+    var profileBusinessPreview by sharedPreferences.boolean("CP_ProfileBusinessPreview", false)
     var profileBackgroundColor by sharedPreferences.boolean("CP_ProfileBackgroundColor", SharedConfig.getDevicePerformanceClass() >= SharedConfig.PERFORMANCE_CLASS_AVERAGE)
     var profileBackgroundEmoji by sharedPreferences.boolean("CP_ProfileBackgroundEmoji", SharedConfig.getDevicePerformanceClass() >= SharedConfig.PERFORMANCE_CLASS_AVERAGE)
     /** Messages and profiles finish */
 
     /** Drawer items start */
     var showAccounts by sharedPreferences.boolean("AP_ShowAccounts", true)
-    var marketPlaceDrawerButton by sharedPreferences.boolean("AP_MarketplaceDrawerButton", true)
+    var marketPlaceDrawerButton by sharedPreferences.boolean("AP_MarketplaceDrawerButton", false)
     /** Drawer items finish */
 
     val lD = mutableSetOf<String>()

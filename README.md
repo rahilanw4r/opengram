@@ -30,6 +30,16 @@ Opengram is an unofficial third-party client. It is not affiliated with, endorse
 
 Feature availability can vary by build flavor and configuration.
 
+## Clean Defaults & Privacy
+
+Opengram is tuned out of the box to address the most common Telegram & fork annoyances while keeping every optional toggle available in Settings:
+
+- **Zero silent telemetry:** Firebase Analytics respects the opt-in preference (`googleAnalytics`, **OFF** by default) instead of forcing collection on startup.
+- **No wrong-app update prompts:** Upstream Cherrygram auto-OTA is **OFF** by default. Updates come transparently from GitHub Releases built via GitHub Actions.
+- **No clutter or forced bottom dock:** Stories, the permanent bottom tab dock ("Liquid Glass" style), Marketplace drawer button, Business profile promos, and Premium status badges are **OFF** by default to maximize chat space and reduce visual noise.
+- **Performance & battery friendly:** Glare effects and iOS-style input chrome are **OFF** by default for smoother scrolling and lower GPU/battery usage on mid-range devices.
+- **Account safety tip:** Client-side UI/layout/privacy settings carry minimal risk. Optional features that alter expected read/status/history behavior (e.g., Ghost Mode, stealth read, anti-delete) are available at your own discretion—avoid aggressive automation or spammy actions.
+
 ## Download
 
 Check the [Releases](https://github.com/rahilanw4r/opengram/releases) page for available builds.

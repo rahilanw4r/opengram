@@ -73,9 +73,9 @@ object CherrygramCoreConfig: CoroutineScope by CoroutineScope(
     /** Notifications finish */
 
     /** Stories start */
-    var hideStories by sharedPreferences.boolean("CP_HideStories", false)
-    var archiveStoriesFromUsers by sharedPreferences.boolean("CP_ArchiveStoriesFromUsers", false)
-    var archiveStoriesFromChannels by sharedPreferences.boolean("CP_ArchiveStoriesFromChannels", false)
+    var hideStories by sharedPreferences.boolean("CP_HideStories", true)
+    var archiveStoriesFromUsers by sharedPreferences.boolean("CP_ArchiveStoriesFromUsers", true)
+    var archiveStoriesFromChannels by sharedPreferences.boolean("CP_ArchiveStoriesFromChannels", true)
     /** Stories finish */
 
     /** Miscellaneous start */
@@ -106,7 +106,8 @@ object CherrygramCoreConfig: CoroutineScope by CoroutineScope(
 
     /** OTA start */
     var installBetas by sharedPreferences.boolean("CG_Install_Beta_Ver", isStandaloneBetaBuild())
-    var autoOTA by sharedPreferences.boolean("CG_Check_Auto_OTA", true)
+    // Disabled by default because BaseRemoteHelper points to upstream Cherrygram channels, not Opengram releases.
+    var autoOTA by sharedPreferences.boolean("CG_Check_Auto_OTA", false)
     var forceFound by sharedPreferences.boolean("CG_ForceFound", false)
     var minCherryVersion by sharedPreferences.string("CG_Min_Cherry_Version", "0")
     var minCherryVersionGP by sharedPreferences.string("CG_Min_Cherry_Version_GP", "0")

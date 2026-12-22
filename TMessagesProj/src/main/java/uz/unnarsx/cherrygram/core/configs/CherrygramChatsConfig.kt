@@ -54,9 +54,9 @@ object CherrygramChatsConfig: CoroutineScope by CoroutineScope(
     /** Admin shortcuts finish */
 
     var customWallpapers by sharedPreferences.boolean("CP_CustomWallpapers", true)
-    var drawSnowInChat by sharedPreferences.boolean("AP_DrawSnowInChat", false && SharedConfig.getDevicePerformanceClass() >= SharedConfig.PERFORMANCE_CLASS_AVERAGE)
+    var drawSnowInChat by sharedPreferences.boolean("AP_DrawSnowInChat", false)
     var discussInsteadOfMute by sharedPreferences.boolean("CP_DiscussInsteadOfMute", true)
-    var iOSMessageInputField by sharedPreferences.boolean("CP_iOSMessageInputField", true)
+    var iOSMessageInputField by sharedPreferences.boolean("CP_iOSMessageInputField", false)
     var hideSendAsChannel by sharedPreferences.boolean("CP_HideSendAsChannel", false)
     var hideMuteUnmuteButton by sharedPreferences.boolean("CP_HideMuteUnmuteButton", false)
     var slider_RecentEmojisAmplifier by sharedPreferences.int("CP_Slider_RecentEmojisAmplifier", 45)
