@@ -98,7 +98,7 @@
     <string name="CG_SafeSurf_TOS">By proceeding, you automatically agree to the **Opengram Terms of Service**.</string>
     <string name="CG_SortByDate">按日期排序</string>
     <string name="CG_SortByUnread">按未读排序</string>
-    <string name="CG_UnknownCherrySettingsOption">没有这样的 Cherry 设置选项</string>
+    <string name="CG_UnknownCherrySettingsOption">没有这样的 Opengram 设置选项</string>
     <string name="CG_Restart">重启应用</string>
     <string name="CG_RestartToApply">重启应用生效</string>
     <string name="CG_PushService">Opengram 推送服务</string>

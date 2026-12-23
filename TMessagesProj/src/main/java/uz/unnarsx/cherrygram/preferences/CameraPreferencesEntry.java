@@ -135,12 +135,7 @@ public class CameraPreferencesEntry extends BaseCGPreferencesEntry {
             items.add(
                     SettingsHelper.asSwitchCG(
                             newEncoderRow,
-                            applySpan(
-                                    getString(R.string.CP_NewEncoder),
-                                    "BETA",
-                                    Theme.key_cgGradient2,
-                                    resourcesProvider
-                            )
+                            getString(R.string.CP_NewEncoder)
                     )
                     .setChecked(CherrygramCameraConfig.INSTANCE.getUseNewEncoder())
                     .slug("newCameraEncoder")
@@ -244,7 +239,7 @@ public class CameraPreferencesEntry extends BaseCGPreferencesEntry {
                 );
 
                 if (isBokehAvailable()) {
-                    items.add(UItem.asRoundCheckbox(bokehEffectRow, applySpan(getString(R.string.CP_BokehEffect), "BETA", Theme.key_cgGradient2, resourcesProvider))
+                    items.add(UItem.asRoundCheckbox(bokehEffectRow, getString(R.string.CP_BokehEffect))
                             .setChecked(CherrygramCameraConfig.INSTANCE.getBokehEffect())
                             .setPad(1)
                     );

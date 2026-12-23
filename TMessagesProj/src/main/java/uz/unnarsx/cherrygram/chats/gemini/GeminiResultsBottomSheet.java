@@ -492,7 +492,8 @@ public class GeminiResultsBottomSheet extends BottomSheet {
                     }
                 }
             };
-            betaHeader.setText("BETA");
+            betaHeader.setText("");
+            betaHeader.setVisibility(View.GONE);
             betaHeader.setTypeface(AndroidUtilities.bold());
             betaHeader.setPadding(AndroidUtilities.dp(5), AndroidUtilities.dp(2), AndroidUtilities.dp(5), AndroidUtilities.dp(2));
             betaHeader.setTextSize(AndroidUtilities.dp(10));

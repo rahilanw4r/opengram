@@ -152,7 +152,7 @@ public class DebugPreferencesEntry extends BaseCGPreferencesEntry {
         items.add(UItem.asButton(importContactsRow, 0, getString(R.string.DebugMenuImportContacts)));
         items.add(UItem.asButton(reloadContactsRow, 0, getString(R.string.DebugMenuReloadContacts)));
         items.add(UItem.asButton(resetContactsRow, 0, getString(R.string.DebugMenuResetContacts)));
-        items.add(UItem.asShadow("* Cherrygram's feature."));
+        items.add(UItem.asShadow("* Opengram feature."));
     }
 
     @Override
