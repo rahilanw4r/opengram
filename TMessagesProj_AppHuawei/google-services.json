@@ -28,7 +28,7 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDpK6z0FjTLlFLlMEh2hyY5VSRebsFB1n4"
+          "current_key": "PLACEHOLDER_SET_IN_CI_SECRET"
         }
       ],
       "services": {
@@ -57,7 +57,7 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDpK6z0FjTLlFLlMEh2hyY5VSRebsFB1n4"
+          "current_key": "PLACEHOLDER_SET_IN_CI_SECRET"
         }
       ],
       "services": {

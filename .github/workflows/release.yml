@@ -109,6 +109,8 @@ jobs:
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
         run: |
           if [ -n "$TG_API_ID" ] && [ -n "$TG_API_HASH" ]; then
             python3 - <<'EOF'
@@ -128,6 +130,33 @@ jobs:
           EOF
           else
             echo "::warning::TG_API_ID / TG_API_HASH secrets are not set! Login will fail with API_ID_PUBLISHED_FLOOD."
+          fi
+
+          if [ -n "$MAPS_API_KEY" ]; then
+            python3 - <<'EOF'
+          import os, re
+          key = os.environ["MAPS_API_KEY"].strip()
+          for p in [
+              "TMessagesProj/config/release/AndroidManifest_standalone.xml",
+              "TMessagesProj/config/release/AndroidManifest_SDK23.xml",
+              "TMessagesProj/config/release/AndroidManifest.xml",
+              "TMessagesProj/config/debug/AndroidManifest_SDK23.xml",
+              "TMessagesProj/config/debug/AndroidManifest.xml",
+          ]:
+              text = open(p, "r", encoding="utf-8").read()
+              text = re.sub(
+                  r'(android:name="com\.google\.android\.maps\.v2\.API_KEY"\s+android:value=")[^"]*(")',
+                  lambda m: m.group(1) + key + m.group(2),
+                  text,
+              )
+              open(p, "w", encoding="utf-8").write(text)
+          print("Injected MAPS_API_KEY into AndroidManifest files")
+          EOF
+          fi
+
+          if [ -n "$GOOGLE_SERVICES_JSON_B64" ]; then
+            echo "$GOOGLE_SERVICES_JSON_B64" | base64 -d > TMessagesProj_AppStandalone/google-services.json
+            echo "Injected GOOGLE_SERVICES_JSON_B64 into TMessagesProj_AppStandalone/google-services.json"
           fi
 
       - name: Grant Execute Permission to Gradle Wrapper
