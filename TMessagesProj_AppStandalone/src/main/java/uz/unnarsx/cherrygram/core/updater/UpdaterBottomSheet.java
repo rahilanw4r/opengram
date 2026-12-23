@@ -674,7 +674,6 @@ public class UpdaterBottomSheet extends BottomSheet implements NotificationCente
         items.add(UItem.asButton(buildTypeRow, R.drawable.msg_customize, getString(R.string.UP_BuildType), buildType));
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asCustom(createInstallBetasCell()));
         items.add(UItem.asCustom(createCheckOnLaunchCell()));
         items.add(UItem.asShadow(null));
     }

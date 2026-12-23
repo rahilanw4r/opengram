@@ -61,7 +61,7 @@ public class DeleteAccountDialog extends BaseFragment {
 
             Utilities.globalQueue.postRunnable(() -> {
                 TL_account.deleteAccount req = new TL_account.deleteAccount();
-                req.reason = "Cherry";
+                req.reason = "Opengram";
                 fragment.getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                     try {
                         progressDialog.dismiss();

@@ -98,7 +98,7 @@
     <string name="CG_SafeSurf_TOS">Ao prosseguir, você concorda automaticamente com os **Termos de Serviço da Opengram**.</string>
     <string name="CG_SortByDate">Classificar por data da mensagem</string>
     <string name="CG_SortByUnread">Classificar primeiro por não lidos</string>
-    <string name="CG_UnknownCherrySettingsOption">Essa opção de Configurações Cherry não existe.</string>
+    <string name="CG_UnknownCherrySettingsOption">Essa opção de Configurações Opengram não existe.</string>
     <string name="CG_Restart">Reiniciar aplicação</string>
     <string name="CG_RestartToApply">Reiniciar para aplicar alterações</string>
     <string name="CG_PushService">Serviço de Notificações do Opengram.</string>
@@ -429,7 +429,7 @@ Se uma correspondência for encontrada dentro do link, toda a mensagem será aut
     <string name="DP_EnjoyingUs">Aproveitando o Opengram?</string>
     <string name="DP_RateUs">Avalie-nos no Google Play!</string>
     <string name="DP_DonatesMoreInfo">Quer ajudar o Opengram a crescer? Confira o **chat de suporte do Opengram.**</string>
-    <string name="DP_DonatesThanks">Obrigada pelo seu apoio! Você fez a Cherry feliz ❤️</string>
+    <string name="DP_DonatesThanks">Obrigada pelo seu apoio! Você fez o Opengram feliz ❤️</string>
     <string name="DP_DonateBadge">Faça uma doação e desbloqueie bônus</string>
     <string name="DP_Donate_Desc">Ao doar $2 ou mais, você também receberá alguns brindes:</string>
     <string name="DP_Donate_Badge_desc">1. **Distintivo Opengram** ao lado do seu nome.</string>

@@ -105,7 +105,7 @@
     <string name="CG_SafeSurf_TOS">Продовжуючи, ви автоматично погоджуєтеся з **Умовами надання послуг Opengram**.</string>
     <string name="CG_SortByDate">Сортувати повідомлення за датою</string>
     <string name="CG_SortByUnread">Сортувати перше непрочитані</string>
-    <string name="CG_UnknownCherrySettingsOption">Немає такого параметра Cherry.</string>
+    <string name="CG_UnknownCherrySettingsOption">Немає такого параметра Opengram.</string>
     <string name="CG_Restart">Перезапустити додаток</string>
     <string name="CG_RestartToApply">Перезавантажте додаток для застосування змін</string>
     <string name="CG_PushService">Сервіс повідомлень Opengram.</string>
