@@ -24,6 +24,13 @@ Opengram.jks
 mykey.jks
 actions-runner
 secrets_for_ci.env
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+.env.*
+local.properties
 TMessagesProj_Modules/
 TMessagesProj/lib/
 TMessagesProj/jni/tgcalls/
