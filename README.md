@@ -161,4 +161,4 @@ Opengram builds on Telegram for Android and incorporates ideas or work from open
 
 Please refer to the upstream projects and their licenses for applicable attribution and licensing details.
 
-<p align="center"><img src=".github/assets/footer.svg" width="100%" alt="Made by Rahil Anwar" /></p>
+<p align="center"><img src=".github/assets/footer.svg" width="100%" alt="Maintained by Rahil Anwar, built on Telegram for Android" /></p>
